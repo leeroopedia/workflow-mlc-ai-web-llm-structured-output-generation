@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebLLM Structured Output Generation</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+    h1 { border-bottom: 2px solid #333; padding-bottom: 0.5rem; }
+    a { color: #0066cc; }
+    .example-list { list-style: none; padding: 0; }
+    .example-list li { margin: 1rem 0; padding: 1rem; border: 1px solid #ddd; border-radius: 8px; }
+    .example-list li:hover { background: #f9f9f9; }
+    .example-list h3 { margin-top: 0; }
+    code { background: #f4f4f4; padding: 0.2em 0.4em; border-radius: 3px; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <h1>WebLLM Structured Output Generation</h1>
+  <p>
+    Generate schema-conforming output from LLMs running entirely in the browser.
+    Uses grammar-constrained decoding to guarantee valid structured output.
+  </p>
+  <p><strong>Requirement:</strong> A WebGPU-capable browser (Chrome 113+, Edge 113+).</p>
+
+  <h2>Examples</h2>
+  <ul class="example-list">
+    <li>
+      <h3><a href="examples/json-mode.html">JSON Mode</a></h3>
+      <p>Generate any valid JSON without a schema. The simplest structured output mode.</p>
+      <p><code>response_format: { type: "json_object" }</code></p>
+    </li>
+    <li>
+      <h3><a href="examples/json-schema.html">JSON Schema</a></h3>
+      <p>Constrain output to match a specific JSON Schema with required fields, types, and enums.</p>
+      <p><code>response_format: { type: "json_object", schema: "..." }</code></p>
+    </li>
+    <li>
+      <h3><a href="examples/ebnf-grammar.html">EBNF Grammar</a></h3>
+      <p>Use a custom EBNF grammar for maximum flexibility, including non-JSON formats.</p>
+      <p><code>response_format: { type: "grammar", grammar: "..." }</code></p>
+    </li>
+  </ul>
+
+  <h2>How It Works</h2>
+  <ol>
+    <li><strong>Define Schema</strong> — Specify the output structure as a JSON Schema string or EBNF grammar</li>
+    <li><strong>Create Engine</strong> — Initialize WebLLM with a model (downloaded and cached in the browser)</li>
+    <li><strong>Configure Request</strong> — Set <code>response_format</code> in the chat completion request</li>
+    <li><strong>Execute Inference</strong> — The engine applies token-level grammar masks during decoding</li>
+    <li><strong>Parse Output</strong> — The output is guaranteed valid; parse it directly with <code>JSON.parse()</code></li>
+  </ol>
+</body>
+</html>

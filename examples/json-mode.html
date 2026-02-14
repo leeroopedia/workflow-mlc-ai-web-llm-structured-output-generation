@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JSON Mode — WebLLM Structured Output</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+    h1 { border-bottom: 2px solid #333; padding-bottom: 0.5rem; }
+    .status { color: #666; font-style: italic; }
+    pre { background: #f4f4f4; padding: 1rem; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; }
+    .stats { color: #888; font-size: 0.9em; }
+    a { color: #0066cc; }
+  </style>
+</head>
+<body>
+  <h1>JSON Mode</h1>
+  <p><a href="../index.html">&larr; Back to examples</a></p>
+  <p>Generate any valid JSON without providing a schema. Uses <code>response_format: { type: "json_object" }</code>.</p>
+
+  <h2>Status</h2>
+  <p id="status" class="status">Initializing...</p>
+
+  <h2>Output</h2>
+  <pre id="output">Waiting for model to load...</pre>
+
+  <h2>Statistics</h2>
+  <pre id="stats" class="stats">—</pre>
+
+  <script type="module" src="./json-mode.ts"></script>
+</body>
+</html>

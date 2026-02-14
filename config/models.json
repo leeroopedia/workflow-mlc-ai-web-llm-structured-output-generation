@@ -1,0 +1,26 @@
+{
+  "recommended_models": [
+    {
+      "id": "Llama-3.2-3B-Instruct-q4f16_1-MLC",
+      "description": "Llama 3.2 3B — good balance of quality and speed",
+      "size_mb": 1800
+    },
+    {
+      "id": "Llama-3.2-1B-Instruct-q4f32_1-MLC",
+      "description": "Llama 3.2 1B — fastest, smallest footprint",
+      "size_mb": 1000
+    },
+    {
+      "id": "Phi-3.5-mini-instruct-q4f16_1-MLC",
+      "description": "Phi 3.5 Mini — strong reasoning for its size",
+      "size_mb": 2300
+    },
+    {
+      "id": "Qwen2.5-1.5B-Instruct-q4f16_1-MLC",
+      "description": "Qwen 2.5 1.5B — multilingual support",
+      "size_mb": 1100
+    }
+  ],
+  "default_model": "Llama-3.2-3B-Instruct-q4f16_1-MLC",
+  "notes": "All models in WebLLM's registry support grammar-constrained decoding. These are recommended for structured output based on quality and size."
+}

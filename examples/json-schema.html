@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JSON Schema — WebLLM Structured Output</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+    h1 { border-bottom: 2px solid #333; padding-bottom: 0.5rem; }
+    .status { color: #666; font-style: italic; }
+    pre { background: #f4f4f4; padding: 1rem; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; }
+    .stats { color: #888; font-size: 0.9em; }
+    a { color: #0066cc; }
+    h3 { margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <h1>JSON Schema Constrained Output</h1>
+  <p><a href="../index.html">&larr; Back to examples</a></p>
+  <p>Generate JSON conforming to a specific schema. Demonstrates simple, complex, and inline schema definitions.</p>
+
+  <h2>Status</h2>
+  <p id="status" class="status">Initializing...</p>
+
+  <h3>1. Simple Schema (integer, boolean, number)</h3>
+  <pre id="output-simple">Waiting...</pre>
+  <pre id="stats-simple" class="stats">—</pre>
+
+  <h3>2. Complex Schema (nested object, enums)</h3>
+  <pre id="output-complex">Waiting...</pre>
+  <pre id="stats-complex" class="stats">—</pre>
+
+  <h3>3. Inline Schema (city information)</h3>
+  <pre id="output-inline">Waiting...</pre>
+  <pre id="stats-inline" class="stats">—</pre>
+
+  <script type="module" src="./json-schema.ts"></script>
+</body>
+</html>
